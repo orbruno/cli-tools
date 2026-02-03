@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  cli-tools:
+    build: .
+    image: cli-tools:latest
+    container_name: cli-tools
+    volumes:
+      # Mount current directory as workspace
+      - .:/workspace
+      # Mount home directory for output files
+      - ~/Downloads:/downloads
+      # Persist tool updates between container restarts
+      - cli-tools-repos:/opt/cli-tools
+    environment:
+      # For imagen-cli (Google AI API)
+      - GOOGLE_AI_API_KEY=${GOOGLE_AI_API_KEY:-}
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+
+volumes:
+  cli-tools-repos:
+    name: cli-tools-repos

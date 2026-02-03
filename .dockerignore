@@ -1,0 +1,29 @@
+# Python
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+**/*.egg-info/
+
+# Node
+**/node_modules/
+
+# Git
+**/.git/
+
+# IDE
+**/.idea/
+**/.vscode/
+
+# OS
+**/.DS_Store
+
+# Outputs
+**/*.png
+**/*.pdf
+**/*.docx
+
+# Logs
+**/*.log
+
+# Environment files (will be passed via docker-compose)
+**/.env

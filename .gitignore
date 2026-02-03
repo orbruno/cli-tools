@@ -1,0 +1,12 @@
+# Tool subdirectories have their own repos
+duplicate-finder-cli/
+imagen-cli/
+mdconvert-cli/
+qr-gen-cli/
+web-scraper-cli/
+
+# OS
+.DS_Store
+
+# Environment
+.env
