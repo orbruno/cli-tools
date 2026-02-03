@@ -106,10 +106,50 @@ Tools may require environment variables. Standard practice:
 
 All CLI tools are available in a single Docker image for easy deployment and consistent environments.
 
+### Configuration-Based Build
+
+The Docker image is built from `cli-tools.yml` configuration. You can enable/disable tools as needed:
+
+```yaml
+# cli-tools.yml
+tools:
+  web-scraper-cli:
+    enabled: true    # Include this tool
+    repo: "https://github.com/orbruno/web-scraper-cli.git"
+    command: webscrape
+    ...
+
+  imagen-cli:
+    enabled: false   # Exclude this tool
+    ...
+```
+
+### Building
+
+```bash
+# Install PyYAML (required for build script)
+pip install pyyaml
+
+# Build with default config (all tools)
+python build.py
+
+# List available tools
+python build.py --list
+
+# Generate Dockerfile without building (dry run)
+python build.py --dry-run
+
+# Use custom config
+python build.py --config my-config.yml
+```
+
 ### Quick Start
 
 ```bash
-# Build the image
+# Build the image (uses cli-tools.yml)
+python build.py
+
+# Or build directly with static Dockerfile
 docker build -t cli-tools .
 
 # Run interactively
@@ -148,13 +188,40 @@ docker-compose run cli-tools genimg "a sunset"
 
 ### Updating Tools
 
-The tools are cloned from GitHub, so you can update them without rebuilding:
+The tools are cloned from GitHub, so you can update them without rebuilding.
+
+#### Manual Update
 
 ```bash
 docker run -it cli-tools update-cli-tools
 ```
 
-Or with persistent volumes (docker-compose), updates persist between runs.
+#### Auto-Update on Container Start
+
+Use environment variables to automatically check/update when the container starts:
+
+```bash
+# Check for updates (notify only, don't install)
+docker run -it -e CLI_TOOLS_UPDATE_CHECK=true cli-tools bash
+
+# Automatically pull and install updates
+docker run -it -e CLI_TOOLS_AUTO_UPDATE=true cli-tools bash
+```
+
+#### With docker-compose
+
+```bash
+# Enable auto-update in .env
+echo "CLI_TOOLS_AUTO_UPDATE=true" >> .env
+
+# Or just check for updates
+echo "CLI_TOOLS_UPDATE_CHECK=true" >> .env
+
+# Run - updates will be checked/applied on start
+docker-compose run cli-tools bash
+```
+
+With persistent volumes (docker-compose), updates persist between container restarts.
 
 ---
 

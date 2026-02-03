@@ -119,6 +119,10 @@ echo ""\n\
 echo "All CLI tools updated!"' > /usr/local/bin/update-cli-tools && \
     chmod +x /usr/local/bin/update-cli-tools
 
+# Copy and set up entrypoint script
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
 # Set working directory for user
 WORKDIR /workspace
 
@@ -140,6 +144,9 @@ echo ""\n\
 echo "Run with: docker run -it cli-tools <command>"\n\
 echo "Interactive: docker run -it cli-tools bash"' > /usr/local/bin/cli-tools-help && \
     chmod +x /usr/local/bin/cli-tools-help
+
+# Entrypoint handles auto-update checks
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 
 # Default command shows available tools
 CMD ["/usr/local/bin/cli-tools-help"]

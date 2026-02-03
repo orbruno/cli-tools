@@ -15,6 +15,11 @@ services:
     environment:
       # For imagen-cli (Google AI API)
       - GOOGLE_AI_API_KEY=${GOOGLE_AI_API_KEY:-}
+      # Auto-update settings
+      # CLI_TOOLS_UPDATE_CHECK=true  - Check for updates on start (notify only)
+      # CLI_TOOLS_AUTO_UPDATE=true   - Automatically pull and install updates
+      - CLI_TOOLS_UPDATE_CHECK=${CLI_TOOLS_UPDATE_CHECK:-false}
+      - CLI_TOOLS_AUTO_UPDATE=${CLI_TOOLS_AUTO_UPDATE:-false}
     stdin_open: true
     tty: true
     working_dir: /workspace
