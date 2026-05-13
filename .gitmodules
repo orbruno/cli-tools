@@ -1,0 +1,3 @@
+[submodule "paperwork-cli"]
+	path = paperwork-cli
+	url = https://github.com/orbruno/paperwork-cli.git
