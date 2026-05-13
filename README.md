@@ -8,34 +8,16 @@ This directory contains custom CLI tools, scripts, and utilities that enhance th
 
 ## Contents
 
-### imagen-cli/
-**AI Image Generation & Editing CLI Tool**
-
-Generate and edit images using Google's Imagen 3 models via the Gemini API.
-
-- **Command**: `genimg`
-- **Features**:
-  - Text-to-image generation
-  - Image editing with reference images
-  - Multiple edit modes (reference, inpaint, outpaint)
-  - Multiple Imagen models (fast/generate)
-  - Smart context-aware save locations
-  - Works seamlessly with Turri.cr project structure
-  - Multiple aspect ratios (1:1, 16:9, 9:16, 4:3, 3:4)
-
-**Quick Start:**
-```bash
-cd ~/Documents/Dev/CLI-Tools/imagen-cli
-./install.sh
-genimg "a beautiful sunset" --ask
-genimg "make it more vibrant" -r photo.jpg
-```
-
-**Documentation:**
-- `imagen-cli/QUICK-START.md` - Quick reference
-- `imagen-cli/IMAGE-EDITING-GUIDE.md` - Complete image editing guide
-- `imagen-cli/README.md` - Full documentation
-- `imagen-cli/INSTALL.md` - Installation guide
+| Tool | Command | Description |
+|------|---------|-------------|
+| `web-scraper-cli/` | `webscrape` | Scrape files from JavaScript-heavy pages |
+| `mdconvert-cli/` | `mdconvert`, `md2pdf` | Convert Markdown to PDF or DOCX |
+| `imagen-cli/` | `genimg` | Generate images with Google Imagen API |
+| `qr-gen-cli/` | `qrgen` | Generate branded QR codes |
+| `duplicate-finder-cli/` | `dupfind` | Find duplicate files |
+| `definition-extractor-cli/` | `defextract` | Extract structured definitions from PDFs |
+| `transcribe-cli/` | `transcribe` | Transcribe audio with Google Cloud Speech-to-Text (Chirp) |
+| `genvid-cli/` | `genvid` | Generate videos with Kling 3.0 (fal.ai) and Veo 3.1 |
 
 ---
 
@@ -45,6 +27,7 @@ genimg "make it more vibrant" -r photo.jpg
 Scrape and download files from SPAs where standard tools fail. Uses Puppeteer (headless Chrome) to render JavaScript and capture authenticated download URLs.
 
 - **Command**: `webscrape`
+- **Repo**: [github.com/orbruno/web-scraper-cli](https://github.com/orbruno/web-scraper-cli)
 - **Features**:
   - Renders JavaScript before extracting content
   - Captures AWS S3 signed URLs from network requests
@@ -55,18 +38,92 @@ Scrape and download files from SPAs where standard tools fail. Uses Puppeteer (h
 
 **Quick Start:**
 ```bash
-cd ~/Documents/Dev/CLI-Tools/web-scraper-cli
+cd web-scraper-cli
 uv sync
-uv run webscrape scrape "https://taskcards.de/board/..." --download
+uv run webscrape scrape "https://example.com" --download
 ```
 
-**Commands:**
-- `webscrape scrape <URL>` - List downloadable files
-- `webscrape scrape <URL> --download` - Download files
-- `webscrape info` - Check installation status
-- `webscrape install` - Install Puppeteer dependencies
+---
 
-**Documentation:** `web-scraper-cli/README.md`
+### mdconvert-cli/
+**Markdown to PDF/DOCX Converter**
+
+Convert Markdown files to beautifully formatted PDFs or DOCX documents.
+
+- **Command**: `mdconvert`, `md2pdf`
+- **Repo**: [github.com/orbruno/mdconvert-cli](https://github.com/orbruno/mdconvert-cli)
+- **Features**:
+  - Markdown to PDF conversion (WeasyPrint)
+  - Markdown to DOCX conversion (Pandoc)
+  - Custom styling support
+
+**Quick Start:**
+```bash
+cd mdconvert-cli
+uv sync
+uv run mdconvert document.md output.pdf
+```
+
+---
+
+### imagen-cli/
+**AI Image Generation & Editing CLI Tool**
+
+Generate and edit images using Google's Imagen 3 models via the Gemini API.
+
+- **Command**: `genimg`
+- **Repo**: [github.com/orbruno/image-cli](https://github.com/orbruno/image-cli)
+- **Features**:
+  - Text-to-image generation
+  - Image editing with reference images
+  - Multiple edit modes (reference, inpaint, outpaint)
+  - Multiple Imagen models (fast/generate)
+  - Multiple aspect ratios (1:1, 16:9, 9:16, 4:3, 3:4)
+
+**Quick Start:**
+```bash
+cd imagen-cli
+uv sync
+export GOOGLE_AI_API_KEY=your-key
+uv run genimg "a beautiful sunset" --ask
+```
+
+**Documentation:**
+- `imagen-cli/QUICK-START.md` - Quick reference
+- `imagen-cli/IMAGE-EDITING-GUIDE.md` - Complete image editing guide
+
+---
+
+### qr-gen-cli/
+**Branded QR Code Generator**
+
+Generate QR codes with custom branding and styling.
+
+- **Command**: `qrgen`
+- **Repo**: [github.com/orbruno/qr-gen-cli](https://github.com/orbruno/qr-gen-cli)
+
+**Quick Start:**
+```bash
+cd qr-gen-cli
+uv sync
+uv run qrgen "https://example.com" -o qr.png
+```
+
+---
+
+### duplicate-finder-cli/
+**Duplicate File Finder**
+
+Find and manage duplicate files in directories.
+
+- **Command**: `dupfind`
+
+**Quick Start:**
+```bash
+cd duplicate-finder-cli
+uv sync
+uv run dupfind /path/to/search
+```
 
 ---
 
@@ -84,10 +141,10 @@ Tools in this directory follow these principles:
 
 When creating new development tools:
 
-1. Create a new subdirectory: `~/Documents/Dev/CLI-Tools/[tool-name]/`
+1. Create a new subdirectory: `[tool-name]/`
 2. Include comprehensive documentation:
    - `README.md` - Overview and usage
-   - `INSTALL.md` - Installation instructions
+   - `INSTALL.md` - Installation instructions (optional)
    - `QUICK-START.md` - Quick reference (optional)
 3. Follow naming conventions (kebab-case for directories)
 4. Use UV for Python projects
@@ -102,126 +159,89 @@ Tools may require environment variables. Standard practice:
 3. User creates `.env` from example
 4. Never commit `.env` files (use `.gitignore`)
 
-## Docker Image
+## Docker Usage
 
-All CLI tools are available in a single Docker image for easy deployment and consistent environments.
+For Docker-based usage, see `Dockerfiles/cli-tools-base/` which provides a base image with all dependencies. Tools are cloned dynamically at container startup.
 
-### Configuration-Based Build
+---
 
-The Docker image is built from `cli-tools.yml` configuration. You can enable/disable tools as needed:
+### definition-extractor-cli/
+**Domain-Agnostic Definition Extraction from PDFs**
 
-```yaml
-# cli-tools.yml
-tools:
-  web-scraper-cli:
-    enabled: true    # Include this tool
-    repo: "https://github.com/orbruno/web-scraper-cli.git"
-    command: webscrape
-    ...
+Extract structured definitions and examples from PDF documents using semantic matching (sentence-transformers) and LLM-based extraction (BAML + Gemini). All domain knowledge comes from a user-provided YAML config.
 
-  imagen-cli:
-    enabled: false   # Exclude this tool
-    ...
-```
+- **Command**: `defextract`
+- **Features**:
+  - YAML-driven concept configuration (domain-agnostic)
+  - PDF processing via Docling with caching
+  - Semantic section matching via sentence-transformers
+  - LLM extraction via BAML + Gemini with confidence scoring
+  - Dry-run mode (no LLM calls)
+  - Rich terminal output with progress bars and summary tables
 
-### Building
-
+**Quick Start:**
 ```bash
-# Install PyYAML (required for build script)
-pip install pyyaml
-
-# Build with default config (all tools)
-python build.py
-
-# List available tools
-python build.py --list
-
-# Generate Dockerfile without building (dry run)
-python build.py --dry-run
-
-# Use custom config
-python build.py --config my-config.yml
+cd definition-extractor-cli
+uv sync
+defextract init > config.yaml
+defextract validate config.yaml
+export GOOGLE_API_KEY=your-key
+defextract extract ./pdfs -c config.yaml --dry-run
 ```
 
-### Quick Start
+---
 
+### transcribe-cli/
+**Audio Transcription with Google Cloud Speech-to-Text v2 (Chirp)**
+
+Transcribe audio files in multiple languages using Google Cloud Speech-to-Text v2 with Chirp models. Supports local files and GCS URIs, with text, SRT, and JSON output formats.
+
+- **Command**: `transcribe`
+- **Features**:
+  - Chirp 2 and Chirp 3 speech models
+  - Automatic language detection or explicit language codes (up to 3)
+  - Text, SRT subtitle, and JSON output formats
+  - Word-level timestamps
+  - Local files (sync) and GCS URIs (batch)
+
+**Quick Start:**
 ```bash
-# Build the image (uses cli-tools.yml)
-python build.py
-
-# Or build directly with static Dockerfile
-docker build -t cli-tools .
-
-# Run interactively
-docker run -it cli-tools bash
-
-# Run a specific command
-docker run -it -v $(pwd):/workspace cli-tools webscrape scrape "https://example.com"
-
-# With docker-compose (includes volume mounts)
-docker-compose run cli-tools bash
+cd transcribe-cli
+uv sync
+gcloud services enable speech.googleapis.com --project=YOUR_PROJECT
+uv run transcribe recording.mp3 -l en-US
+uv run transcribe interview.wav -l es-ES -f srt -o subs.srt
 ```
 
-### Available Commands in Docker
+---
 
-| Command | Description |
-|---------|-------------|
-| `webscrape` | Scrape files from JavaScript-heavy pages |
-| `mdconvert` | Convert Markdown to PDF or DOCX |
-| `md2pdf` | Alias for mdconvert |
-| `genimg` | Generate images with Google Imagen API |
-| `qrgen` | Generate branded QR codes |
-| `update-cli-tools` | Pull latest from GitHub and reinstall |
+### genvid-cli/
+**AI Video Generation CLI Tool**
 
-### Environment Variables
+Generate videos using Kling 3.0 (via fal.ai) and Google Veo 3.1. Supports text-to-video, image-to-video, multi-shot storyboarding, reference images, batch generation, and 4K output.
 
-For `genimg` (imagen-cli), set your Google AI API key:
+- **Command**: `genvid`
+- **Features**:
+  - 3 providers: Kling Standard, Kling Pro, Veo 3.1
+  - Text-to-video and image-to-video (start + end frames)
+  - Multi-shot storyboarding (Kling, up to 6 pipe-separated shots)
+  - Reference images for style guidance (Veo, up to 3)
+  - Audio generation, CFG scale, negative prompts
+  - Resolution control including 4K (Veo)
+  - Batch generation of 1-4 videos (Veo)
+  - Metadata markdown files alongside each video
 
+**Quick Start:**
 ```bash
-# Via docker run
-docker run -it -e GOOGLE_AI_API_KEY=your-key cli-tools genimg "a sunset"
-
-# Via docker-compose (uses .env file)
-echo "GOOGLE_AI_API_KEY=your-key" > .env
-docker-compose run cli-tools genimg "a sunset"
+cd genvid-cli
+uv sync
+export FAL_KEY=your-fal-key
+uv run genvid "a sunset timelapse" --ask
 ```
 
-### Updating Tools
-
-The tools are cloned from GitHub, so you can update them without rebuilding.
-
-#### Manual Update
-
-```bash
-docker run -it cli-tools update-cli-tools
-```
-
-#### Auto-Update on Container Start
-
-Use environment variables to automatically check/update when the container starts:
-
-```bash
-# Check for updates (notify only, don't install)
-docker run -it -e CLI_TOOLS_UPDATE_CHECK=true cli-tools bash
-
-# Automatically pull and install updates
-docker run -it -e CLI_TOOLS_AUTO_UPDATE=true cli-tools bash
-```
-
-#### With docker-compose
-
-```bash
-# Enable auto-update in .env
-echo "CLI_TOOLS_AUTO_UPDATE=true" >> .env
-
-# Or just check for updates
-echo "CLI_TOOLS_UPDATE_CHECK=true" >> .env
-
-# Run - updates will be checked/applied on start
-docker-compose run cli-tools bash
-```
-
-With persistent volumes (docker-compose), updates persist between container restarts.
+**Documentation:**
+- `genvid-cli/QUICK-START.md` - Quick reference
+- `genvid-cli/FEATURES.md` - Full feature reference
 
 ---
 
@@ -235,6 +255,5 @@ Potential tools to add:
 
 ---
 
-**Location**: `~/Documents/Dev/CLI-Tools/`
-**Created**: 2025-11-26
-**Last Updated**: 2026-02-03
+**Location**: `~/Documents/Areas/Software-Dev/CLI-Tools/`
+**Last Updated**: 2026-02-17
