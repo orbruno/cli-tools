@@ -1,0 +1,33 @@
+name: "Costa Rica BCR"
+id: "bcr"
+version: 1
+
+detection:
+  contains:
+    - "Detalle de Estado Bancario"
+    - "Número de Clientes"
+
+csv:
+  delimiter: ","
+  encodings:
+    - "utf-8"
+    - "latin-1"
+    - "cp1252"
+    - "iso-8859-1"
+  skip_until:
+    contains: "Fecha de Transacci"
+  stop_at:
+    contains: "Resumen de Estado Bancario"
+
+columns:
+  fecha: "Fecha de Transacción"
+  referencia: "Referencia de Transacción"
+  codigo: "Código de Transacción"
+  descripcion: "Descripción de Transacción"
+  debito: "Débito de Transacción"
+  credito: "Crédito de Transacción"
+  balance: "Balance de Transacción"
+
+formats:
+  amount: "1,234.56"
+  date: "%d/%m/%Y"

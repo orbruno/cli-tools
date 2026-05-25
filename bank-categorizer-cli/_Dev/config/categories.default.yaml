@@ -1,0 +1,86 @@
+# Default Category Configuration
+# Override by placing categories.yaml next to your bank statement
+version: 1
+
+categories:
+  - name: "Vivienda"
+    description: "Gastos relacionados al hogar"
+    keywords:
+      - hipoteca
+      - alquiler
+      - fideicomiso
+
+  - name: "Seguros"
+    description: "Pagos de seguros"
+    keywords:
+      - seguro
+      - INS
+      - insurance
+
+  - name: "Servicios"
+    description: "Servicios básicos y suscripciones"
+    keywords:
+      - luz
+      - agua
+      - internet
+      - telefono
+
+  - name: "Tecnología"
+    description: "Servicios y productos tecnológicos"
+    keywords:
+      - VULTR
+      - CLOUDFLARE
+      - AMAZON
+      - cloud
+      - hosting
+
+  - name: "Alimentación"
+    description: "Comida y restaurantes"
+    keywords:
+      - restaurante
+      - comida
+      - supermercado
+
+  - name: "Transporte"
+    description: "Gastos de transporte"
+    keywords:
+      - gasolina
+      - uber
+      - taxi
+      - marchamo
+
+  - name: "Salud"
+    description: "Gastos médicos"
+    keywords:
+      - farmacia
+      - medico
+      - hospital
+
+  - name: "Transferencias"
+    description: "Transferencias bancarias"
+    keywords:
+      - SINPE
+      - TEF
+      - transferencia
+
+  - name: "Ingresos"
+    description: "Dinero recibido"
+    keywords:
+      - PAYPAL
+      - deposito
+      - salario
+
+  - name: "Comisiones"
+    description: "Comisiones bancarias"
+    keywords:
+      - comision
+      - cargo
+      - fee
+
+  - name: "Otros"
+    description: "Sin categorizar"
+    keywords: []
+
+settings:
+  default_category: "Otros"
+  batch_size: 25
