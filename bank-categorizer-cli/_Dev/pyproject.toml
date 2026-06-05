@@ -1,0 +1,42 @@
+[project]
+name = "bank-categorizer-cli"
+version = "0.1.0"
+description = "CLI tool to categorize bank statements using LLM via BAML"
+requires-python = ">=3.11"
+dependencies = [
+    "baml-py>=0.70.0",
+    "pandas>=2.0.0",
+    "typer>=0.12.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0.0",
+    "pydantic-settings>=2.0.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+bank-cat = "app.main:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=5.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.coverage.run]
+omit = ["app/models/baml_client/*"]
+
+[tool.coverage.report]
+omit = ["app/models/baml_client/*"]
